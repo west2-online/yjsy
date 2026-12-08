@@ -77,7 +77,10 @@ func (s *Student) GetWithIdentifier(url string, queryParams map[string]string) (
 	// 会话过期：会直接重定向，但我们禁用了重定向，所以会有error
 	resp, err := request.Get(url)
 	if err != nil {
-		return nil, errno.CookieError
+		if resp != nil && resp.StatusCode() == http.StatusFound {
+			return nil, errno.CookieError
+		}
+		return nil, errno.HTTPQueryError.WithErr(err)
 	}
 
 	// 原文是一个Alert：您没有权限进入本页或当前登录用户已过期！\n请重新登录或与管理员联系！
@@ -98,7 +101,10 @@ func (s *Student) PostWithIdentifier(url string, formData map[string]string) (*h
 
 	// 会话过期：会直接重定向，但我们禁用了重定向，所以会有error
 	if err != nil {
-		return nil, errno.CookieError
+		if resp != nil && resp.StatusCode() == http.StatusFound {
+			return nil, errno.CookieError
+		}
+		return nil, errno.HTTPQueryError.WithErr(err)
 	}
 
 	// id 或 cookie 缺失或者解析错误 TODO: 判断条件有点简陋
