@@ -29,6 +29,9 @@ func (s *Student) Login() error {
 	if err == nil {
 		return errno.LoginCheckFailedError
 	}
+	if res == nil || res.StatusCode() != http.StatusFound {
+		return errno.HTTPQueryError.WithErr(err)
+	}
 
 	// 解析 Cookie
 	cookies := res.Header().Values("Set-Cookie")
