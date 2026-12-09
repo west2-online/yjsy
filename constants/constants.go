@@ -16,6 +16,8 @@ limitations under the License.
 
 package constants
 
+import "time"
+
 const (
 	LoginURL         = "https://yjsglxt.fzu.edu.cn/login.aspx"
 	ExamRoomQueryURL = "https://yjsglxt.fzu.edu.cn/ksgl/kscx.aspx"
@@ -33,4 +35,6 @@ const (
 	// 青果网络代理相关常量
 	QingGuoLongtermTunnelURL = "https://longterm.proxy.qg.net/query" // 青果网络长效隧道地址获取接口
 	QingGuoShareTunnelURL    = "https://share.proxy.qg.net/query"    // 青果网络短效隧道地址获取接口
+
+	DefaultTimeout = 4 * time.Second
 )

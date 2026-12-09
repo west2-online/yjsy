@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/antchfx/htmlquery"
 	"github.com/go-resty/resty/v2"
@@ -36,7 +37,8 @@ func NewStudent() *Student {
 
 	client := resty.New().
 		SetTransport(transport).
-		SetRedirectPolicy(resty.NoRedirectPolicy())
+		SetRedirectPolicy(resty.NoRedirectPolicy()).
+		SetTimeout(constants.DefaultTimeout)
 
 	return &Student{
 		client: client,
@@ -52,6 +54,12 @@ func (s *Student) WithLoginData(cookies []*http.Cookie) *Student {
 func (s *Student) WithUser(id, password string) *Student {
 	s.ID = id
 	s.Password = password
+	return s
+}
+
+// WithTimeout 设置客户端请求超时时间
+func (s *Student) WithTimeout(timeout time.Duration) *Student {
+	s.client.SetTimeout(timeout)
 	return s
 }
 
@@ -80,6 +88,9 @@ func (s *Student) GetWithIdentifier(url string, queryParams map[string]string) (
 		if resp != nil && resp.StatusCode() == http.StatusFound {
 			return nil, errno.CookieError
 		}
+		if errno.IsTimeout(err) {
+			return nil, errno.YjsyTimeoutError.WithErr(err)
+		}
 		return nil, errno.HTTPQueryError.WithErr(err)
 	}
 
@@ -103,6 +114,9 @@ func (s *Student) PostWithIdentifier(url string, formData map[string]string) (*h
 	if err != nil {
 		if resp != nil && resp.StatusCode() == http.StatusFound {
 			return nil, errno.CookieError
+		}
+		if errno.IsTimeout(err) {
+			return nil, errno.YjsyTimeoutError.WithErr(err)
 		}
 		return nil, errno.HTTPQueryError.WithErr(err)
 	}

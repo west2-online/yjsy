@@ -30,6 +30,7 @@ var (
 	CookieError           = NewErrNo(AuthorizationFailedErrCode, "session expired")
 	SystemError           = NewErrNo(AuthorizationFailedErrCode, "system error")
 	LoginCheckFailedError = NewErrNo(AuthorizationFailedErrCode, "login check failed")
+	YjsyTimeoutError      = NewErrNo(YjsyTimeoutErrorCode, "yjsy request timeout")
 
 	// HTTP
 	HTTPQueryError = NewErrNo(HTTPQueryErrorCode, "HTTP query failed")

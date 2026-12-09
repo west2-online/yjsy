@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"testing"
+	"time"
 
 	"github.com/west2-online/yjsy/utils"
 )
@@ -14,7 +15,7 @@ var (
 )
 var (
 	islogin = false
-	stu     = NewStudent().WithUser(username, password)
+	stu     = NewStudent().WithUser(username, password).WithTimeout(30 * time.Second)
 )
 
 func login() error {
