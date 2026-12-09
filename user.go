@@ -30,6 +30,9 @@ func (s *Student) Login() error {
 		return errno.LoginCheckFailedError
 	}
 	if res == nil || res.StatusCode() != http.StatusFound {
+		if errno.IsTimeout(err) {
+			return errno.YjsyTimeoutError.WithErr(err)
+		}
 		return errno.HTTPQueryError.WithErr(err)
 	}
 
