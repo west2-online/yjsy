@@ -1,10 +1,10 @@
 module github.com/west2-online/yjsy
 
-go 1.23.4
+go 1.25.0
 
 require (
 	github.com/go-resty/resty/v2 v2.16.4
-	golang.org/x/text v0.23.0
+	golang.org/x/text v0.39.0
 )
 
 require (
